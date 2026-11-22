@@ -100,6 +100,29 @@ describe( "data-confirm", function() {
 
 		ajaxSpy.mockRestore();
 	} );
+
+	test( "picks up a data-confirm attribute changed after the element was already clicked once", function() {
+		var ajaxSpy = jest.spyOn( $, "ajax" ).mockImplementation( function() {} );
+		window.confirm = jest.fn().mockReturnValue( true );
+
+		// First click: jQuery's .data() lazily reads+caches the original "Really?" value here.
+		$( "a" ).trigger( "click" );
+
+		// A consumer (eg. an ajax:success handler) changes what confirmation the *next* click
+		// should require - exactly as if a server response toggled some state client-side.
+		$( "a" ).attr( "data-confirm", "Still really?" );
+		$( "a" ).trigger( "click" );
+		expect( window.confirm ).toHaveBeenLastCalledWith( "Still really?" );
+
+		// ...and removing it entirely must stop asking altogether.
+		window.confirm.mockClear();
+		$( "a" ).removeAttr( "data-confirm" );
+		$( "a" ).trigger( "click" );
+		expect( window.confirm ).not.toHaveBeenCalled();
+		expect( ajaxSpy ).toHaveBeenCalledTimes( 3 );
+
+		ajaxSpy.mockRestore();
+	} );
 } );
 
 describe( "forms with data-remote", function() {

@@ -14,7 +14,17 @@ Published via both npm (`atk14js`) and Bower.
 
 ## Commands
 
-There is no build, lint, or test tooling wired up (no `scripts` in `package.json`, no test files/framework present).
+There is no build step, but there is a Jest test suite (`test/atk14.test.js`, jsdom environment):
+
+```
+npm test
+```
+
+Jest's default `testPathIgnorePatterns` excludes anything under a `node_modules` directory - if this repo is
+itself checked out inside another project's `node_modules` (eg. as an npm dependency you're patching in place),
+`npm test` will report "No tests found" there even though the suite is fine; run it from a checkout that isn't
+nested under `node_modules` instead.
+
 `.jshintrc` and `.jscsrc` exist but are not invoked by any npm script — run them manually if checking style:
 
 ```
