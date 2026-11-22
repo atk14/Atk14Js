@@ -3,6 +3,16 @@ Change Log
 
 All notable changes to the TemplatePanel will be documented in this file.
 
+[1.2.6] 2026-11-22
+------------------
+
+* fd998ba - Read data-confirm via attr() instead of the stale data() cache
+* 0987d04 - Bump jquery from 3.3.1 to 3.5.0
+* f48f3ec - Commit package-lock.json for reproducible installs, use npm ci in CI
+* 0b5c07f - Fix CI: use npm install instead of npm ci (no committed lockfile)
+* 6666b20 - Add Jest test suite and GitHub Actions CI
+
+
 [1.2.5] 2026-10-25
 ------------------
 
