@@ -56,6 +56,7 @@ var ATK14 = ( function() {
 	}
 
 	function allowAction( $element ) {
+
 		// Read the live attribute, not $element.data( "confirm" ): jQuery's .data() lazily
 		// reads data-* attributes once and then caches the result independently of the DOM,
 		// so a later consumer that updates data-confirm via .attr()/.removeAttr() (eg. after
